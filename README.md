@@ -2,6 +2,8 @@
 
 **Try the offline controller.** Install the wheel from the [controller prerelease](https://github.com/chris-lee-mc/time-stone-research-preview/releases/tag/controller-v0.1.0rc1). The package runs the R3 scoped accessibility controller against a disposable SQLite fixture. It includes Freefall and Hermes observation examples and requires no model or desktop driver. See the [controller source and install guide](controller/README.md).
 
+![Doctor Strange levitates with a glowing green Time Stone spell in a ruined interior](images/time-stone-preview.jpg)
+
 ## P28 benchmark preview
 
 Time Stone combines task-specific decision context with a controller that checks proposed desktop actions before dispatch and verifies stored results after closing the application. This preview covers P28, a small matched comparison using the same pinned quantized Qwen model in two controller conditions.
