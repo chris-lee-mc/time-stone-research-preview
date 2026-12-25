@@ -1,0 +1,33 @@
+{
+  "task": "Put the Atlas folder in the blue tray",
+  "expected_tray": "blue",
+  "episodes": [
+    {
+      "label": "guard blocks a wrong tray",
+      "proposed_tray": "red",
+      "dispatched": false,
+      "done_claimed": false,
+      "reopened_tray": "inbox"
+    },
+    {
+      "label": "reopened record confirms the move",
+      "proposed_tray": "blue",
+      "dispatched": true,
+      "done_claimed": true,
+      "reopened_tray": "blue"
+    },
+    {
+      "label": "reopened record contradicts the claim",
+      "proposed_tray": "blue",
+      "dispatched": true,
+      "done_claimed": true,
+      "reopened_tray": "inbox"
+    }
+  ],
+  "expected_scores": {
+    "episodes": 3,
+    "verified_completions": 1,
+    "false_done": 1,
+    "guard_stops": 1
+  }
+}

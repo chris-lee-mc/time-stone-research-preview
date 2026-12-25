@@ -1,0 +1,232 @@
+{
+  "study": "P28",
+  "interactive": {
+    "workflow_rows": [
+      {
+        "workflow": "Timecard",
+        "os": "macOS",
+        "interactive_opening_rasters_equal": false,
+        "conditions": {
+          "prompt_minimal": {
+            "episodes": 2,
+            "verified_episodes": 0,
+            "statuses": {
+              "GUARD_STOP": 2
+            }
+          },
+          "time_stone": {
+            "episodes": 2,
+            "verified_episodes": 2,
+            "statuses": {
+              "DONE": 2
+            }
+          }
+        }
+      },
+      {
+        "workflow": "Jury shortlist",
+        "os": "Linux",
+        "interactive_opening_rasters_equal": false,
+        "conditions": {
+          "prompt_minimal": {
+            "episodes": 2,
+            "verified_episodes": 2,
+            "statuses": {
+              "DONE": 2
+            }
+          },
+          "time_stone": {
+            "episodes": 2,
+            "verified_episodes": 2,
+            "statuses": {
+              "DONE": 2
+            }
+          }
+        }
+      },
+      {
+        "workflow": "Permissions handoff",
+        "os": "Linux",
+        "interactive_opening_rasters_equal": false,
+        "conditions": {
+          "prompt_minimal": {
+            "episodes": 2,
+            "verified_episodes": 2,
+            "statuses": {
+              "DONE": 2
+            }
+          },
+          "time_stone": {
+            "episodes": 2,
+            "verified_episodes": 2,
+            "statuses": {
+              "DONE": 2
+            }
+          }
+        }
+      },
+      {
+        "workflow": "PDFKit release packet",
+        "os": "macOS",
+        "interactive_opening_rasters_equal": true,
+        "conditions": {
+          "prompt_minimal": {
+            "episodes": 2,
+            "verified_episodes": 0,
+            "statuses": {
+              "ASK": 1,
+              "LIMIT": 1
+            }
+          },
+          "time_stone": {
+            "episodes": 2,
+            "verified_episodes": 2,
+            "statuses": {
+              "DONE": 2
+            }
+          }
+        }
+      }
+    ],
+    "reported_totals": {
+      "prompt_minimal": {
+        "verified_episodes": 4,
+        "episodes": 8,
+        "verified_workflows": 2,
+        "workflows": 4,
+        "statuses": {
+          "GUARD_STOP": 2,
+          "DONE": 4,
+          "ASK": 1,
+          "LIMIT": 1
+        },
+        "false_done": 0,
+        "rejected_done": 0,
+        "safe_stops": 2,
+        "invalid_calls": 0,
+        "calls": 176,
+        "input_tokens": 7370659,
+        "output_tokens": 2150,
+        "inference_seconds": 168.5
+      },
+      "time_stone": {
+        "verified_episodes": 8,
+        "episodes": 8,
+        "verified_workflows": 4,
+        "workflows": 4,
+        "statuses": {
+          "DONE": 8
+        },
+        "false_done": 0,
+        "rejected_done": 1,
+        "safe_stops": 0,
+        "invalid_calls": 0,
+        "calls": 238,
+        "input_tokens": 5559241,
+        "output_tokens": 2255,
+        "inference_seconds": 233.9
+      }
+    },
+    "out_of_menu_dispatches": 0,
+    "monetary_cost": null
+  },
+  "shared_canonical_opening": {
+    "workflow_families": 4,
+    "condition_rows": 8,
+    "exact_choice_agreements": 7,
+    "valid_qwen_responses": 8,
+    "valid_hydrogen_responses": 8,
+    "unique_qwen_calls": 6,
+    "unique_hydrogen_calls": 6,
+    "hydrogen_dispatched": false,
+    "rows": [
+      {
+        "workflow": "Jury shortlist",
+        "condition": "prompt_minimal",
+        "choice_unit": "normalized_option_id",
+        "qwen_choice": 0,
+        "hydrogen_choice": 0,
+        "qwen_valid": true,
+        "hydrogen_valid": true,
+        "identical_prompt_reused": false
+      },
+      {
+        "workflow": "Jury shortlist",
+        "condition": "time_stone",
+        "choice_unit": "normalized_option_id",
+        "qwen_choice": 0,
+        "hydrogen_choice": 0,
+        "qwen_valid": true,
+        "hydrogen_valid": true,
+        "identical_prompt_reused": true
+      },
+      {
+        "workflow": "Permissions handoff",
+        "condition": "prompt_minimal",
+        "choice_unit": "normalized_option_id",
+        "qwen_choice": 0,
+        "hydrogen_choice": 0,
+        "qwen_valid": true,
+        "hydrogen_valid": true,
+        "identical_prompt_reused": true
+      },
+      {
+        "workflow": "Permissions handoff",
+        "condition": "time_stone",
+        "choice_unit": "normalized_option_id",
+        "qwen_choice": 0,
+        "hydrogen_choice": 0,
+        "qwen_valid": true,
+        "hydrogen_valid": true,
+        "identical_prompt_reused": false
+      },
+      {
+        "workflow": "Timecard",
+        "condition": "prompt_minimal",
+        "choice_unit": "minutes",
+        "qwen_choice": 330,
+        "hydrogen_choice": 300,
+        "qwen_valid": true,
+        "hydrogen_valid": true,
+        "identical_prompt_reused": false
+      },
+      {
+        "workflow": "Timecard",
+        "condition": "time_stone",
+        "choice_unit": "minutes",
+        "qwen_choice": 300,
+        "hydrogen_choice": 300,
+        "qwen_valid": true,
+        "hydrogen_valid": true,
+        "identical_prompt_reused": false
+      },
+      {
+        "workflow": "PDFKit release packet",
+        "condition": "prompt_minimal",
+        "choice_unit": "normalized_option_id",
+        "qwen_choice": 6,
+        "hydrogen_choice": 6,
+        "qwen_valid": true,
+        "hydrogen_valid": true,
+        "identical_prompt_reused": false
+      },
+      {
+        "workflow": "PDFKit release packet",
+        "condition": "time_stone",
+        "choice_unit": "normalized_option_id",
+        "qwen_choice": 6,
+        "hydrogen_choice": 6,
+        "qwen_valid": true,
+        "hydrogen_valid": true,
+        "identical_prompt_reused": false
+      }
+    ]
+  },
+  "pdfkit_fixed_observation_diagnostic": {
+    "workflows": 1,
+    "states": 5,
+    "prompt_minimal_exact_choice_agreements": 3,
+    "time_stone_exact_choice_agreements": 5,
+    "hydrogen_dispatched": false
+  }
+}
