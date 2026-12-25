@@ -1,0 +1,132 @@
+{
+  "files": {
+    "LICENSE": {
+      "archive": "wheel",
+      "member": "freefall-0.3.1.dist-info/licenses/LICENSE",
+      "original_sha256": "88609e5af51d7179633b2f967375596b4d99dc9f3c58d713d3be57b23ba9d9ad",
+      "sha256": "88609e5af51d7179633b2f967375596b4d99dc9f3c58d713d3be57b23ba9d9ad"
+    },
+    "src/time_stone_preview/act/keys.py": {
+      "archive": "wheel",
+      "member": "freefall/act/keys.py",
+      "original_sha256": "000618d7111c179ca19c3581a4bfc95c41d9c16388c6b5076b004401dd622f28",
+      "sha256": "000618d7111c179ca19c3581a4bfc95c41d9c16388c6b5076b004401dd622f28"
+    },
+    "src/time_stone_preview/commands.py": {
+      "archive": "wheel",
+      "member": "freefall/commands.py",
+      "original_sha256": "194bcf9f19a4b66d83acf225b8b16694c819a6cb75b952c8368a49e07f6a85f0",
+      "sha256": "194bcf9f19a4b66d83acf225b8b16694c819a6cb75b952c8368a49e07f6a85f0"
+    },
+    "src/time_stone_preview/config.py": {
+      "archive": "wheel",
+      "member": "freefall/config.py",
+      "original_sha256": "a72e99ff4c3af2cf2af85ea2e0fed861c0fe836517683354b44517f2d7e01485",
+      "sha256": "fa957086daad0235458bb65504d778234cd4f7f30253cfcb019717fe9fc95b13"
+    },
+    "src/time_stone_preview/draw.py": {
+      "archive": "wheel",
+      "member": "freefall/draw.py",
+      "original_sha256": "68133155254b27ffe44fab1561bdba4ddf32a8bdbdac7e6e0b488982a0eac6d5",
+      "sha256": "68133155254b27ffe44fab1561bdba4ddf32a8bdbdac7e6e0b488982a0eac6d5"
+    },
+    "src/time_stone_preview/elements.py": {
+      "archive": "wheel",
+      "member": "freefall/elements.py",
+      "original_sha256": "795cf563c6044625e30746fe5290dc8275b78d73ede138adbf33e360455e322f",
+      "sha256": "795cf563c6044625e30746fe5290dc8275b78d73ede138adbf33e360455e322f"
+    },
+    "src/time_stone_preview/fit.py": {
+      "archive": "source",
+      "member": "research/timecube/unified/train.py",
+      "original_sha256": "9c22f728dfd9484c37f0d878c9f5524acebffa5f47cbf78b616fff78dfedc58e",
+      "sha256": "987c93b1a9443bc92eb7c1f1b4840ca60400d7f5d75616011e62e8bd93897b0c"
+    },
+    "src/time_stone_preview/open_links.py": {
+      "archive": "wheel",
+      "member": "freefall/open_links.py",
+      "original_sha256": "ba39ceb780d78eed40a78829596b5db8bc4123beb71056871710cbf29feaa87f",
+      "sha256": "ba39ceb780d78eed40a78829596b5db8bc4123beb71056871710cbf29feaa87f"
+    },
+    "src/time_stone_preview/providers/base.py": {
+      "archive": "wheel",
+      "member": "freefall/providers/base.py",
+      "original_sha256": "c88d9a1c005efb36e1f800904b970248e013a03e5717d6415abce3062c4a1c44",
+      "sha256": "c88d9a1c005efb36e1f800904b970248e013a03e5717d6415abce3062c4a1c44"
+    },
+    "src/time_stone_preview/providers/conditional_dispatch.py": {
+      "archive": "wheel",
+      "member": "freefall/providers/conditional_dispatch.py",
+      "original_sha256": "953f1c66a25e0df5bdb22073fc4f47864f0496b10183fce43e12f83871fcd34b",
+      "sha256": "953f1c66a25e0df5bdb22073fc4f47864f0496b10183fce43e12f83871fcd34b"
+    },
+    "src/time_stone_preview/providers/desktop_completion.py": {
+      "archive": "wheel",
+      "member": "freefall/providers/desktop_completion.py",
+      "original_sha256": "628cc01b59654cdcc47545b3f484a66c68bd9128092bc05cc24a67bab722bd54",
+      "sha256": "628cc01b59654cdcc47545b3f484a66c68bd9128092bc05cc24a67bab722bd54"
+    },
+    "src/time_stone_preview/providers/scope.py": {
+      "archive": "wheel",
+      "member": "freefall/providers/scope.py",
+      "original_sha256": "22dee904a030d4042b224fa571b08d0aab534e9176db524c3c7adcf5ce06a6c3",
+      "sha256": "22dee904a030d4042b224fa571b08d0aab534e9176db524c3c7adcf5ce06a6c3"
+    },
+    "src/time_stone_preview/providers/scope_host.py": {
+      "archive": "wheel",
+      "member": "freefall/providers/scope_host.py",
+      "original_sha256": "9096fa7707b7a299333272a64461a422b63e79059c1592477badb0a8740f32b5",
+      "sha256": "9096fa7707b7a299333272a64461a422b63e79059c1592477badb0a8740f32b5"
+    },
+    "src/time_stone_preview/providers/scoped_settings.py": {
+      "archive": "wheel",
+      "member": "freefall/providers/scoped_settings.py",
+      "original_sha256": "06e8ce65178d92b562599589bc670361d0674e7a7831b61b8f8aef200e0aab9a",
+      "sha256": "06e8ce65178d92b562599589bc670361d0674e7a7831b61b8f8aef200e0aab9a"
+    },
+    "src/time_stone_preview/providers/session_evidence.py": {
+      "archive": "wheel",
+      "member": "freefall/providers/session_evidence.py",
+      "original_sha256": "d0acd148b4439267af35f5a4b5edc5722812efcc3cb110c8cedb301f105edd29",
+      "sha256": "d0acd148b4439267af35f5a4b5edc5722812efcc3cb110c8cedb301f105edd29"
+    },
+    "src/time_stone_preview/providers/unified.py": {
+      "archive": "wheel",
+      "member": "freefall/providers/unified.py",
+      "original_sha256": "141f5f555064a06ad212de00830a4ff28756a7c088d21d38e0638ce3f4bbfd38",
+      "sha256": "141f5f555064a06ad212de00830a4ff28756a7c088d21d38e0638ce3f4bbfd38"
+    },
+    "src/time_stone_preview/redact.py": {
+      "archive": "wheel",
+      "member": "freefall/redact.py",
+      "original_sha256": "a4ecf18ecc090958ce161b8cfd6c377bdc5e6bb8189f9c1b1bce44a0cbe226cc",
+      "sha256": "a4ecf18ecc090958ce161b8cfd6c377bdc5e6bb8189f9c1b1bce44a0cbe226cc"
+    },
+    "src/time_stone_preview/tlds.py": {
+      "archive": "wheel",
+      "member": "freefall/tlds.py",
+      "original_sha256": "b861163f7e698ab6ac69ade9faa235e4f36db0359628761e8a1f428e2a0ab2d1",
+      "sha256": "b861163f7e698ab6ac69ade9faa235e4f36db0359628761e8a1f428e2a0ab2d1"
+    },
+    "src/time_stone_preview/typed_text.py": {
+      "archive": "wheel",
+      "member": "freefall/typed_text.py",
+      "original_sha256": "10cd260266aca14ce9d7fedf96d335bb4ac4ee4998e6b45f97a71e93e48f3271",
+      "sha256": "10cd260266aca14ce9d7fedf96d335bb4ac4ee4998e6b45f97a71e93e48f3271"
+    },
+    "src/time_stone_preview/types.py": {
+      "archive": "wheel",
+      "member": "freefall/types.py",
+      "original_sha256": "0f26cb3df1ed5ecb6ef9664f1a830c6ea7b34ac715a12857fac8fb9acd6195ac",
+      "sha256": "0f26cb3df1ed5ecb6ef9664f1a830c6ea7b34ac715a12857fac8fb9acd6195ac"
+    },
+    "tests/test_r3_completion.py": {
+      "archive": "source",
+      "member": "tests/test_desktop_completion.py",
+      "original_sha256": "115606d595c1e9391e1afd28cd38401d8b385af967cbc1d0493144bc3fe74b56",
+      "sha256": "d0ff4e0fd0057d579060d8a25b2646d9f1558522f518c4e68693439c6a4a3fc8"
+    }
+  },
+  "r3_source_sha256": "780168ecc5e4352b12ba034d73ca82f2e4c602928d517a063d76b2554e8b66a5",
+  "r3_wheel_sha256": "6f09647d8af100bd0ce2f59aad6d85094ef63ee937447447a3be3c998e9c9b7a"
+}

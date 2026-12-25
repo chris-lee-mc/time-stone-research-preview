@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "time-stone-controller-preview"
+version = "0.1.0rc1"
+description = "Offline Time Stone R3 AX controller and persisted completion reference"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+license-files = ["LICENSE"]
+
+[project.scripts]
+time-stone-preview = "time_stone_preview.demo:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+namespaces = false
