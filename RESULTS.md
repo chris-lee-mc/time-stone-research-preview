@@ -44,3 +44,23 @@ Nine new synthetic native artifact workflows (three Rust, three parametric CAD i
 | Nemotron Decision Time Stone | 16/18 |
 
 For Qwen, correct artifacts increased from 7/18 to 8/18: Time Stone vetoed a stale Rust index plan and recovered the correct artifact, but the action limit prevented the handoff manifest, so it did not count as a completion. Decision asked at the opening of the same Rust parcel-index case in both clients and both conditions. Source: internal `time-stone-native-replan-20261226` audited run. The Qwen visual condition was added after text-only response stops, as a transport diagnostic. Both visual arms produced 16/18 correct artifacts with valid manifests, but one Hermes episode asked after saving a correct artifact and manifest instead of returning valid DONE. All 108 episodes used seal SHA-256 `54b34b55b30f357cf3f544bda30ec6c0f2491a194ff38c0c2dddd3468e24c14a` and recorded zero swap growth. This is a small panel with two client episodes per family; results do not establish unrestricted desktop capability.
+
+## Application-derived checkpoint routing
+
+The Time Stone router verified **8/16** handoffs, compared with **4/16** for thinking-off-only Qwen and **6/16** for always-thinking Qwen. It used 26 thinking calls compared with 104, a 75% reduction. Both Freefall and Hermes independently reproduced the same completion counts.
+
+| Qwen 4 35B-A3B Q4_K_M policy | Freefall | Hermes | Verified DONE | Thinking calls | Median wall time on verified episodes | Model seconds per verified DONE |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Thinking off only | 2/8 | 2/8 | 4/16 | 0 | 7.00 s | 6.14 s |
+| Time Stone router | 4/8 | 4/8 | 8/16 | 26 | 13.09 s | 29.71 s |
+| Thinking on every call | 3/8 | 3/8 | 6/16 | 104 | 24.03 s | 73.34 s |
+
+Model time per verified DONE includes inference on failed or held episodes. Wall time includes native inspection, recovery and grading. On the four jointly verified router versus always-thinking episodes the median paired wall time was 42.3% lower with routing. Router won four pairs, lost two, and tied ten. Against one-pass it won eight and lost four, with four shared failures and no joint successes. One-pass was cheaper on its own completions. It held in eight openings and four restore stages. Always-thinking produced two further correct artifacts without receipts. Those did not count as delivered.
+
+The host read actual checkpoints and recovery sources in SQLite, Git, Blender and FFmpeg. It computed six fixed workflow operations plus one restore for each required component absent from the native checkpoint and present in the donor. The restore operations attached a SQLite table, fetched a local Git ref, appended a Blender object, or remuxed a silent video stream, and each was independently read back. All 16 native route and outcome witnesses matched the computed reachability. Changing native inventory under the same checkpoint label changed the certificate on all four controls. Both possible approvals used identical opening observations. The realized approval remained hidden until the checkpoint was committed and the approval was read.
+
+The live router used a certificate to redirect four valid fast proposals and skipped the opening thinking call on those four episodes. It escalated the other twelve openings. Eight fast openings returned HOLD despite an available certificate, and four openings lacked a certificate covering both approvals. Four fallback thinking choices agreed with the certificate and four chose a different checkpoint. Those fallback requests count as thinking calls. All eight router non-completions held at export. The result depends on the availability of trustworthy native facts and on the fast model returning an admissible action.
+
+Median live router inventory time was under 1 ms for SQLite, 142 ms for Git, 1.95 s for Blender, and 53 ms for FFmpeg. All three arms read the same native state and computed the same costs. The common operation count is the fixture's public application contract. It does not estimate arbitrary GUI click counts. Four synthetic app workflows exercised both possible late approvals through both clients, producing 48 episodes with matched model, prompt budget, action budget and MTP. The exclusive MacEngine lease ran for 14 minutes 38 seconds with zero swap growth and at least 52% free memory.
+
+The run used pinned Qwen 4 35B-A3B Q4_K_M on llama.cpp b13368 with the same vision projector and MTP. Seal SHA-256 `5e0e19ce382710fe0ae108c5c56d81d08a5369379562a34b0dfa8ec3ac8dca88`. Independent audit SHA-256 `f5cb9680a09d9337534b76d51f5f119936b30c825296211e112e60a4cfd708fa`.
