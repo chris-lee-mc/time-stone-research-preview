@@ -21,6 +21,16 @@ The full test suite also exercises optional media verification when trusted FFmp
 
 From the repository root, `python3 replay.py` recalculates the previously published P28 aggregate scores and checks a fictional desk-task fixture. `shasum -a 256 -c SHA256SUMS` checks the listed replay files and this README.
 
+## Depth-based look-ahead
+
+In the research planner, each level of depth is one modeled subgoal, such as preparing a migration, running a compatibility check, or exporting a scene. A depth of six lets the planner forecast up to six subgoals ahead from the current state. When the host can reliably model alternative outcomes, the planner can compare the routes those outcomes leave open, including whether there is enough budget to finish and verify the result. At each decision in the live experiments, the planner selects one next action from a bounded menu. The host checks and runs that action, reads back the actual result, and supplies the new state for replanning.
+
+- **Deeper search helped when the consequence appeared several steps later.** In a Rust and Blender diagnostic, depth six improved both the opening choice and verified completion in 8 of 12 synthetic cases compared with depths one through three. The planner chose each route in the model before it was replayed with the native tools. In seven of those eight cases, the score for unfinished routes lacked compatibility information until the goal check. When a follow-up supplied that information early, all four depths scored 10/10 on both measures in the tested subset. In a recoverable Rust case in the original panel, depth six chose a five-step direct migration and the shallower routes missed the repair needed after their opening.
+- **Good early evidence often made depth unnecessary.** In six bounded Rust and Blender workflows run through Freefall and Hermes, every tested depth reached 12/12 verified completions with the same routes. Depth six evaluated 1,540 modeled successors across the panel, compared with 124 at depth one. In a separate Blender panel, scoring whether required delivery and inspection could fit the remaining budget raised full deliveries from 2/16 to 8/16, with all four depths tied afterward. Runs with a correct saved project and export fell from 14/16 to 8/16.
+- **Which futures the planner considers can matter more than how far it looks.** In one SQLite transfer pilot with a late contract read and a tight action budget, a depth-six forecast of only the most likely outcome completed 2/4 episodes. Checking both outcomes exhaustively or at the consequential decision completed 4/4, as did a structured depth-one rule using the known repair costs. All arms completed 4/4 when the read came earlier or one more action was allowed.
+
+The depth experiments used a private runner with authored workflows, scoped action menus and independent checks of native artifacts. Freefall and Hermes carried decisions from the same deterministic planner in the client experiments. The public integration provides read-only verification and advisory inspection planning.
+
 ## What we measured
 
 These are synthetic, authored tasks using scoped menus and independent checks of saved outputs; they are not a measure of unrestricted computer use. Freefall and Hermes are two client episodes per workflow, not independent workflow families.
