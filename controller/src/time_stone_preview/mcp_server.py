@@ -88,11 +88,20 @@ def serve(service: Any) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--authority-dir", required=True, type=Path)
+    parser.add_argument("--credential-file", type=Path)
     args = parser.parse_args()
     if not args.authority_dir.is_dir():
         parser.error("authority directory must already exist")
-    from time_stone_preview.inspection import InspectionService
-    serve(InspectionService(args.authority_dir, receiver="hermes"))
+    from .enrollment import read_credential
+    from .inspection import InspectionService, managed_authority
+    try:
+        managed = managed_authority(args.authority_dir)
+        if managed != (args.credential_file is not None):
+            parser.error("a managed authority requires its enrolled credential file")
+        credential = read_credential(args.credential_file) if managed else None
+    except (OSError, ValueError):
+        parser.error("inspection authority or enrollment credential unavailable")
+    serve(InspectionService(args.authority_dir, receiver="hermes", credential=credential))
 
 
 if __name__ == "__main__":

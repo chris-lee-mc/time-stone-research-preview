@@ -11,6 +11,7 @@ import json
 import re
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from socketserver import TCPServer
 
 MODEL = "time-stone-inspection"
 READY_INSTRUCTIONS = "Is the inspection ready?"
@@ -22,6 +23,14 @@ For choice add choice (exact option) and probabilities (object mapping every opt
 to a number from 0 to 1). For score add score (number from 0 to levels minus 1)."""
 MAX_BODY = 65536
 GRANT_ID = re.compile(r"[a-f0-9]{32}\Z")
+
+
+class _NumericHTTPServer(ThreadingHTTPServer):
+    """Bind a numeric address without resolving the listener's hostname."""
+
+    def server_bind(self):
+        TCPServer.server_bind(self)
+        self.server_name, self.server_port = self.server_address[:2]
 
 
 def answer_request(payload, service, grant_id):
@@ -87,7 +96,7 @@ def answer_request(payload, service, grant_id):
     return {"answers": rows}
 
 
-def make_server(service, grant_id, host="127.0.0.1", port=0):
+def make_server(service, grant_id, host="127.0.0.1", port=0, *, managed=False):
     if not ipaddress.ip_address(host).is_loopback or not GRANT_ID.fullmatch(grant_id):
         raise ValueError("loopback and valid grant required")
 
@@ -102,11 +111,18 @@ def make_server(service, grant_id, host="127.0.0.1", port=0):
                     raise ValueError("unsupported request")
                 if self.headers.get_content_type() != "application/json" or self.headers.get("Transfer-Encoding"):
                     raise ValueError("invalid content type")
+                request_service = service
+                if managed:
+                    auth = self.headers.get_all("Authorization", [])
+                    if len(auth) != 1 or not auth[0].startswith("Bearer "):
+                        self.send_error(401, "Enrollment required")
+                        return
+                    request_service = service.with_credential(auth[0].removeprefix("Bearer "))
                 length = int(self.headers.get("Content-Length", "-1"))
                 if not 0 < length <= MAX_BODY:
                     raise ValueError("invalid length")
                 request = json.loads(self.rfile.read(length))
-                result = answer_request(request, service, grant_id)
+                result = answer_request(request, request_service, grant_id)
                 content = json.dumps(result, separators=(",", ":"))
                 if request["stream"]:
                     event = {"choices": [{"index": 0, "delta": {"content": content}, "finish_reason": None}]}
@@ -126,7 +142,7 @@ def make_server(service, grant_id, host="127.0.0.1", port=0):
             except Exception:
                 self.send_error(500, "Inspection unavailable")
 
-    return ThreadingHTTPServer((host, port), Handler)
+    return _NumericHTTPServer((host, port), Handler)
 
 
 def main(argv=None):
@@ -139,8 +155,13 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if not GRANT_ID.fullmatch(args.grant_id):
         parser.error("grant id must be 32 lowercase hexadecimal characters")
-    from .inspection import InspectionService
-    server = make_server(InspectionService(args.authority_dir, args.receiver), args.grant_id, port=args.port)
+    from .inspection import InspectionService, managed_authority
+    try:
+        managed = managed_authority(args.authority_dir)
+    except (OSError, ValueError):
+        parser.error("inspection authority unavailable")
+    server = make_server(InspectionService(args.authority_dir, args.receiver), args.grant_id,
+                         port=args.port, managed=managed)
     print(json.dumps({"base_url": f"http://127.0.0.1:{server.server_port}/v1", "model": MODEL, "dry_run": True, "executed": False}), flush=True)
     try:
         server.serve_forever()

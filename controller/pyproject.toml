@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "time-stone-controller-preview"
-version = "0.1.0rc4"
+version = "0.1.0rc5+identity.2"
 description = "Offline Time Stone controller, artifact verification, and inspection-only resume"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -14,8 +14,11 @@ license-files = ["LICENSE"]
 [project.scripts]
 time-stone-preview = "time_stone_preview.demo:main"
 time-stone-inspection = "time_stone_preview.inspection_cli:main"
+time-stone-enrollment = "time_stone_preview.enrollment:main"
 time-stone-verify-mcp = "time_stone_preview.mcp_server:main"
 time-stone-verify-decider = "time_stone_preview.decision_server:main"
+time-stone-freefall-inspection = "time_stone_preview.freefall_inspection:main"
+time-stone-remote-inspection = "time_stone_preview.remote_inspection:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

@@ -65,7 +65,7 @@ def _read(path: Path, private: bool = True) -> bytes:
         a = os.fstat(fd)
         if not stat.S_ISREG(a.st_mode) or a.st_size > _MAX_BYTES:
             raise InspectionError('unsafe or oversized file')
-        if private and (a.st_uid != os.geteuid() or a.st_mode & 0o077):
+        if private and (a.st_uid != os.geteuid() or a.st_mode & 0o077 or a.st_nlink != 1):
             raise InspectionError('unsafe file permissions')
         chunks = []
         left = _MAX_BYTES + 1
@@ -139,28 +139,54 @@ def _write(path: Path, data: bytes) -> None:
         os.fsync(f.fileno())
 
 
-def _connect(root: Path, write: bool = False) -> sqlite3.Connection:
+def _connect(root: Path, write: bool = False, *, recover: bool = False) -> sqlite3.Connection:
     _private(root / 'grants.sqlite3', False)
     db = root / 'grants.sqlite3'
     # WAL cannot safely be ignored or accepted as part of an unpinned registry.
     for suffix in ('-wal', '-shm', '-journal'):
-        if os.path.lexists(str(db) + suffix):
-            raise InspectionError('authority sidecar present')
+        sidecar = Path(str(db) + suffix)
+        if os.path.lexists(sidecar):
+            if not (recover and write and suffix == '-journal'):
+                raise InspectionError('authority sidecar present')
+            _private(sidecar, False)
     con = sqlite3.connect('file:' + quote(str(db), safe='/') + ('?mode=rw' if write else '?mode=ro'), uri=True, isolation_level=None, timeout=10)
     con.row_factory = sqlite3.Row
-    if write:
-        con.execute('PRAGMA synchronous=FULL')
-    else:
-        con.execute('PRAGMA query_only=ON')
-    if con.execute('PRAGMA user_version').fetchone()[0] != 1:
+    try:
+        if write:
+            con.execute('PRAGMA synchronous=FULL')
+            con.execute('PRAGMA fullfsync=ON')
+        else:
+            con.execute('PRAGMA query_only=ON')
+        _authority_version(con)
+    except (sqlite3.Error, InspectionError):
         con.close()
-        raise InspectionError('unsupported authority')
+        raise
     return con
 
 
-def initialize_authority(root: Path) -> None:
+def _authority_version(con: sqlite3.Connection) -> int:
+    version = con.execute('PRAGMA user_version').fetchone()[0]
+    if version not in (1, 2, 3):
+        raise InspectionError('unsupported authority')
+    return version
+
+
+def managed_authority(root: Path) -> bool:
+    try:
+        con = _connect(_root(root))
+        try:
+            return _authority_version(con) == 2
+        finally:
+            con.close()
+    except sqlite3.Error as exc:
+        raise InspectionError('authority unavailable') from exc
+
+
+def initialize_authority(root: Path, *, managed: bool = False, remote: bool = False) -> None:
     """Trusted host: create a fresh private authority; never reset an existing one."""
     _supported()
+    if managed and remote:
+        raise InspectionError('choose one authority authentication mode')
     p = Path(root).absolute()
     if any(part.is_symlink() for part in (p, *p.parents)):
         raise InspectionError('symlink in authority path')
@@ -171,9 +197,20 @@ def initialize_authority(root: Path) -> None:
     con = sqlite3.connect(str(p / 'grants.sqlite3'), isolation_level=None)
     try:
         con.execute('PRAGMA synchronous=FULL')
+        con.execute('PRAGMA fullfsync=ON')
         con.execute('BEGIN IMMEDIATE')
         con.execute("CREATE TABLE grants (grant_id TEXT PRIMARY KEY, manifest_sha256 TEXT NOT NULL, origin TEXT NOT NULL, receiver TEXT NOT NULL, state TEXT NOT NULL CHECK(state IN ('issued','claimed','inspected')), attempt_id TEXT, receipt TEXT)")
-        con.execute('PRAGMA user_version=1')
+        if managed or remote:
+            con.execute('''CREATE TABLE enrollments (
+                credential_hash TEXT PRIMARY KEY,
+                grant_id TEXT NOT NULL REFERENCES grants(grant_id),
+                host_id TEXT NOT NULL,
+                manifest_sha256 TEXT NOT NULL,
+                revoked INTEGER NOT NULL DEFAULT 0 CHECK (revoked IN (0, 1))
+            )''')
+            con.execute('CREATE UNIQUE INDEX active_enrollment ON enrollments(grant_id) WHERE revoked=0')
+        version = 3 if remote else 2 if managed else 1
+        con.execute(f'PRAGMA user_version={version}')
         con.execute('COMMIT')
     finally:
         con.close()
@@ -299,13 +336,27 @@ def _inspect_semantic(manifest: dict, raw) -> None:
             raise InspectionError('invalid media') from exc
 
 
+def _check_snapshot(root: Path, row: sqlite3.Row, semantic: bool) -> dict:
+    grant_id = row['grant_id']
+    if row['state'] != 'issued':
+        return {'status': 'refused', 'reason': 'grant_consumed', 'grant_id': grant_id, 'state': row['state']}
+    manifest, raw = _snapshot(root, row)
+    if semantic:
+        _inspect_semantic(manifest, raw)
+    return {'status': 'verified', 'reason': 'eligible', 'grant_id': grant_id, 'state': 'issued', 'manifest_sha256': row['manifest_sha256']}
+
+
 class InspectionService:
     """Transport-safe read-only view of an existing host-owned authority."""
-    def __init__(self, root: Path, receiver: str):
+    def __init__(self, root: Path, receiver: str, *, credential: str | None = None):
         if receiver not in ('hermes', 'freefall'):
             raise ValueError('unknown receiver')
         self.root = Path(root)
         self.receiver = receiver
+        self._credential = credential
+
+    def with_credential(self, credential: str) -> InspectionService:
+        return InspectionService(self.root, self.receiver, credential=credential)
 
     def verify(self, grant_id: str) -> dict:
         return self._preflight(grant_id, semantic=True)
@@ -317,6 +368,18 @@ class InspectionService:
             root = _root(self.root)
             con = _connect(root)
             try:
+                con.execute('BEGIN')
+                version = _authority_version(con)
+                if version == 3:
+                    return {'status': 'refused', 'reason': 'remote_identity_required'}
+                if version == 2:
+                    from .enrollment import authenticated_grant
+                    row = authenticated_grant(con, self._credential, grant_id, self.receiver)
+                    if row is None:
+                        return {'status': 'refused', 'reason': 'enrollment_required'}
+                    return _check_snapshot(root, row, semantic)
+                if self._credential is not None:
+                    return {'status': 'refused', 'reason': 'enrollment_required'}
                 row = con.execute('SELECT * FROM grants WHERE grant_id=?', (grant_id,)).fetchone()
             finally:
                 con.close()
@@ -324,12 +387,7 @@ class InspectionService:
                 return {'status': 'refused', 'reason': 'unknown_grant', 'grant_id': grant_id}
             if row['receiver'] != self.receiver:
                 return {'status': 'refused', 'reason': 'receiver_mismatch', 'grant_id': grant_id}
-            if row['state'] != 'issued':
-                return {'status': 'refused', 'reason': 'grant_consumed', 'grant_id': grant_id, 'state': row['state']}
-            m, raw = _snapshot(root, row)
-            if semantic:
-                _inspect_semantic(m, raw)
-            return {'status': 'verified', 'reason': 'eligible', 'grant_id': grant_id, 'state': 'issued', 'manifest_sha256': row['manifest_sha256']}
+            return _check_snapshot(root, row, semantic)
         except (OSError, sqlite3.Error, InspectionError, ValueError, TypeError, KeyError, UnicodeError):
             return {'status': 'refused', 'reason': 'invalid_or_unavailable', 'grant_id': grant_id}
 

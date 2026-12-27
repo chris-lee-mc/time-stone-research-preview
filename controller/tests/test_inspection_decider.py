@@ -1,8 +1,9 @@
 import json
 import unittest
+from unittest.mock import patch
 
 from time_stone_preview.decision_server import (
-    ACTION_INSTRUCTIONS, MODEL, READY_INSTRUCTIONS, SYSTEM_PROMPT, answer_request,
+    ACTION_INSTRUCTIONS, MODEL, READY_INSTRUCTIONS, SYSTEM_PROMPT, _NumericHTTPServer, answer_request,
 )
 
 GRANT = "a" * 32
@@ -35,6 +36,15 @@ class Service:
 
 
 class AdapterTests(unittest.TestCase):
+    def test_numeric_listener_does_not_resolve_a_hostname(self):
+        server = object.__new__(_NumericHTTPServer)
+        server.server_address = ('127.0.0.1', 8321)
+        with patch('socketserver.TCPServer.server_bind') as bind, patch('socket.getfqdn') as lookup:
+            server.server_bind()
+        bind.assert_called_once()
+        lookup.assert_not_called()
+        self.assertEqual((server.server_name, server.server_port), server.server_address)
+
     def test_positive_and_withheld(self):
         for ready in (True, False):
             service = Service(ready)

@@ -17,7 +17,7 @@ PYTHONPATH=src python3 -m time_stone_preview.demo --adapter hermes
 PYTHONPATH=src python3 -m unittest discover -s tests -v
 ```
 
-The full test suite also exercises optional media verification when trusted FFmpeg and FFprobe binaries are configured; otherwise those tests skip. The examples create a disposable SQLite fixture and exercise scope, stale observations and completion readback. See [controller/README.md](controller/README.md) for installation and the integration guide. The [existing prerelease](https://github.com/chris-lee-mc/time-stone-research-preview/releases/tag/controller-v0.1.0rc1) predates the new integration source; do not expect its wheel to include those entry points.
+The full test suite also exercises optional media verification when trusted FFmpeg and FFprobe binaries are configured; otherwise those tests skip. The examples create a disposable SQLite fixture and exercise scope, stale observations and completion readback. The [read-only rc5 GitHub prerelease](https://github.com/chris-lee-mc/time-stone-research-preview/releases/tag/controller-v0.1.0rc5) includes the tested wheel and source. See [installation and rollback](releases/controller-v0.1.0rc5/INSTALL.md) and the [dry-run qualification summary](releases/controller-v0.1.0rc5/QUALIFICATION.md).
 
 From the repository root, `python3 replay.py` recalculates the previously published P28 aggregate scores and checks a fictional desk-task fixture. `shasum -a 256 -c SHA256SUMS` checks the listed replay files and this README.
 
