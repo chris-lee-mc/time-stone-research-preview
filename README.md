@@ -1,35 +1,44 @@
 # Time Stone research preview
 
-**Try the offline controller.** Install the wheel from the [controller prerelease](https://github.com/chris-lee-mc/time-stone-research-preview/releases/tag/controller-v0.1.0rc1). The package runs the R3 scoped accessibility controller against a disposable SQLite fixture. It includes Freefall and Hermes observation examples and requires no model or desktop driver. See the [controller source and install guide](controller/README.md).
+Time Stone is an experimental controller for computer-use agents. It pairs structured task context with checks on proposed actions and independent verification of saved results. The goal is to help an agent recognize stale or out-of-scope actions and avoid declaring a task finished before the result is actually saved. It is intended for researchers and developers exploring agent reliability; it is not a production desktop agent or a general-purpose model.
 
-![Doctor Strange levitates with a glowing green Time Stone spell in a ruined interior](images/time-stone-preview.jpg)
+![Time Stone research preview illustration](images/time-stone-preview.jpg)
 
-## P28 benchmark preview
+This repository includes an offline controller and fixture, a score replay, and research summaries. The controller's Freefall-shaped and Hermes-shaped observations demonstrate a shared contract; the separate integration entry points expose narrow, read-only verification and inspection planning to Freefall's structured decider and Hermes MCP. They do not provide unrestricted desktop control. The interactive studies used additional private runners, pinned clients and external models that are not included here.
 
-Time Stone combines task-specific decision context with a controller that checks proposed desktop actions before dispatch and verifies stored results after closing the application. This preview covers P28, a small matched comparison using the same pinned quantized Qwen model in two controller conditions.
+## Get started
 
-| Synthetic workflow in a real application | OS | Prompt-minimal Qwen | Time Stone Qwen |
-| --- | --- | ---: | ---: |
-| Timecard | macOS | 0/2 | 2/2 |
-| Jury shortlist | Linux | 2/2 | 2/2 |
-| Permissions handoff | Linux | 2/2 | 2/2 |
-| PDFKit release packet | macOS | 0/2 | 2/2 |
-| **Verified client episodes** | | **4/8** | **8/8** |
-| **Workflow families verified by both clients** | | **2/4** | **4/4** |
-
-Each client episode had an independent post-close check of the stored result. The two clients repeated each workflow family, so the study covered four workflow families. The improvement occurred on the two macOS tasks. Both Linux tasks completed in both conditions. The prompt-minimal condition ran first in a fixed order, and three of the four opening screenshots differed at the pixel level despite matched opening visible text and fixtures.
-
-On a shared canonical timecard screenshot, prompt-minimal Qwen selected 330 minutes. Time Stone-prompted Qwen and Gemini 4 Hydrogen each selected the correct 300 minutes. Gemini agreed with Qwen on 7/8 prompt-condition rows in the shared-image opening replay. Gemini made fixed-observation proposals only. Its workflow completion, safety and end-to-end latency remain unmeasured.
-
-## Try the offline score replay
-
-Run from the checkout root with Python 3.9 or later.
+Python 3.11 or later is required. From a checkout, run the controller directly without installing dependencies:
 
 ```sh
-python3 replay.py
-shasum -a 256 -c SHA256SUMS
+cd controller
+PYTHONPATH=src python3 -m time_stone_preview.demo --adapter freefall
+PYTHONPATH=src python3 -m time_stone_preview.demo --adapter hermes
+PYTHONPATH=src python3 -m unittest discover -s tests -v
 ```
 
-The replay recalculates the aggregate episode scores and opening decision agreement. It also checks an original fictional desk-task fixture that includes a blocked dispatch, a confirmed completion and a completion claim contradicted by the reopened record. It runs on local JSON with the Python standard library. Re-running the original interactive trials would require the private study inputs.
+The full test suite also exercises optional media verification when trusted FFmpeg and FFprobe binaries are configured; otherwise those tests skip. The examples create a disposable SQLite fixture and exercise scope, stale observations and completion readback. See [controller/README.md](controller/README.md) for installation and the integration guide. The [existing prerelease](https://github.com/chris-lee-mc/time-stone-research-preview/releases/tag/controller-v0.1.0rc1) predates the new integration source; do not expect its wheel to include those entry points.
 
-[Study methods and limitations](METHODS.md) · [Aggregate evidence](evidence/p28.json) · [Provenance and package scope](PROVENANCE.md)
+From the repository root, `python3 replay.py` recalculates the previously published P28 aggregate scores and checks a fictional desk-task fixture. `shasum -a 256 -c SHA256SUMS` checks the listed replay files and this README.
+
+## What we measured
+
+These are synthetic, authored tasks using scoped menus and independent checks of saved outputs; they are not a measure of unrestricted computer use. Freefall and Hermes are two client episodes per workflow, not independent workflow families.
+
+| Study | Result | Interpretation |
+| --- | --- | --- |
+| Matched real-app shadow pilot, four Mac and Linux workflow families | Stock Qwen 5/8; worksheet 6/8; full Time Stone 6/8 | The structured worksheet gained one episode over stock; the controller added no completion gain in this small pilot. |
+| Real-app shadow subset, hosted Gemini 4 Hydrogen | Gemini worksheet 0/4; Qwen stock 2/4, worksheet and full 3/4 each | Different transports and budgets make this descriptive only. |
+| Native Rust, CAD and Blender menu-mediated retest | Qwen stock, worksheet and Time Stone each 24/24; Nemotron Decision worksheet and Time Stone each 24/24 | Both arms reached the ceiling; this does not establish a controller improvement. |
+| Same panel, Nemotron Diffusion after response-transport repair | Worksheet 11/24; Time Stone 12/24 | One additional paired delivery was verified; several artifacts lacked a valid completion response. |
+
+The Mac and Linux shadow used native AppKit/PDFKit and Linux Xfce applications with synthetic fixtures; client workers ran on macOS. The Rust, CAD and Blender panel used local macOS fixtures and menu choices, with independent durable artifact checks. Models and transports differ: Qwen was multimodal, whereas the Nemotron tests used text. The studies are small and do not establish production reliability or cross-platform support. [Results and methods](RESULTS.md) gives counts, controls and source references. The earlier [P28 methods](METHODS.md) and [aggregate data](evidence/p28.json) remain available.
+
+## How the integration works
+
+1. A trusted host enrolls an artifact and issues a receiver-specific grant in a local authority.
+2. The Hermes MCP stdio server exposes `verify` and `plan_resume`. The latter is advisory and returns `executed: false`.
+3. A loopback-only Freefall structured-decider bridge answers two narrowly defined inspection questions for a fixed grant. It is not a general model endpoint.
+4. Actual inspection, if separately invoked by a trusted host, consumes the grant and records a receipt. The client-facing planning operations do neither.
+
+The host remains responsible for identity, scope, freshness and independent readback. See [integration instructions](controller/README.md#verify-and-plan-inspection-only-resume), [source provenance](controller/PROVENANCE.md), and [model card](controller/MODEL_CARD.md). The controller carries its [MIT license](controller/LICENSE).

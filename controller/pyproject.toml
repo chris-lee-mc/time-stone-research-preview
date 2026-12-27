@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "time-stone-controller-preview"
-version = "0.1.0rc1"
-description = "Offline Time Stone R3 AX controller and persisted completion reference"
+version = "0.1.0rc4"
+description = "Offline Time Stone controller, artifact verification, and inspection-only resume"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = []
@@ -13,6 +13,9 @@ license-files = ["LICENSE"]
 
 [project.scripts]
 time-stone-preview = "time_stone_preview.demo:main"
+time-stone-inspection = "time_stone_preview.inspection_cli:main"
+time-stone-verify-mcp = "time_stone_preview.mcp_server:main"
+time-stone-verify-decider = "time_stone_preview.decision_server:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

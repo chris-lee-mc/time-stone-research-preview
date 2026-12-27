@@ -16,3 +16,7 @@ python tools/import_r3.py --check --wheel /path/to/r3.whl --source /path/to/r3-s
 ```
 
 The installable slice contains R3 AX settings, host enrollment, one-use conditional apply and completion checks. The native point provider, the full Freefall desktop client, the installed Hermes plugin, historical research logs and unrelated checkpoint experiments belong to separate artifacts.
+
+## Inspection integration source update
+
+The inspection authority, CLI, Freefall structured-decider bridge, Hermes MCP stdio bridge, media fixture verifier and their tests were developed as an extension of the offline preview. The media verifier includes the rc4 padded-pixel cap. The two qualification scripts exercise pinned external clients when separately available; those clients and the original private study artifacts are not included. The rc4 candidate wheel and platform qualification are described in [the research results](../RESULTS.md); this checkout is a source update and is not asserted to be byte-identical to that wheel.
