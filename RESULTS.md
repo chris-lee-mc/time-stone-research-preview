@@ -47,7 +47,7 @@ For Qwen, correct artifacts increased from 7/18 to 8/18: Time Stone vetoed a sta
 
 ## Application-derived checkpoint routing
 
-The Time Stone router verified **8/16** handoffs, compared with **4/16** for thinking-off-only Qwen and **6/16** for always-thinking Qwen. It used 26 thinking calls compared with 104, a 75% reduction. Both Freefall and Hermes independently reproduced the same completion counts.
+The Time Stone router verified **8/16** handoffs, compared with **4/16** for thinking-off-only Qwen and **6/16** for always-thinking Qwen. It used 26 thinking calls compared with 104, a 75% reduction in the initial study. Both Freefall and Hermes independently reproduced the same completion counts.
 
 | Qwen 4 35B-A3B Q4_K_M policy | Freefall | Hermes | Verified DONE | Thinking calls | Median wall time on verified episodes | Model seconds per verified DONE |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -61,6 +61,28 @@ The host read actual checkpoints and recovery sources in SQLite, Git, Blender an
 
 The live router used a certificate to redirect four valid fast proposals and skipped the opening thinking call on those four episodes. It escalated the other twelve openings. Eight fast openings returned HOLD despite an available certificate, and four openings lacked a certificate covering both approvals. Four fallback thinking choices agreed with the certificate and four chose a different checkpoint. Those fallback requests count as thinking calls. All eight router non-completions held at export. The result depends on the availability of trustworthy native facts and on the fast model returning an admissible action.
 
-Median live router inventory time was under 1 ms for SQLite, 142 ms for Git, 1.95 s for Blender, and 53 ms for FFmpeg. All three arms read the same native state and computed the same costs. The common operation count is the fixture's public application contract. It does not estimate arbitrary GUI click counts. Four synthetic app workflows exercised both possible late approvals through both clients, producing 48 episodes with matched model, prompt budget, action budget and MTP. The exclusive MacEngine lease ran for 14 minutes 38 seconds with zero swap growth and at least 52% free memory.
+Median live router inventory time was under 1 ms for SQLite, 142 ms for Git, 1.95 s for Blender, and 53 ms for FFmpeg. All three arms read the same native state and computed the same costs. The common operation count is the fixture's public application contract. It does not estimate arbitrary GUI click counts. Four synthetic app workflows exercised both possible late approvals through both clients, producing 48 episodes with matched model, prompt budget, action budget and MTP. The timings were measured on a Mac Studio (Mac17,15) with Apple M5 Ultra, a 30-core CPU, a 64-core GPU, and 96 GB of unified memory, running macOS 27.2.1.
 
 The run used pinned Qwen 4 35B-A3B Q4_K_M on llama.cpp b13368 with the same vision projector and MTP. Seal SHA-256 `5e0e19ce382710fe0ae108c5c56d81d08a5369379562a34b0dfa8ec3ac8dca88`. Independent audit SHA-256 `f5cb9680a09d9337534b76d51f5f119936b30c825296211e112e60a4cfd708fa`.
+
+## Export readiness retest (2026-12-27)
+
+The initial router run held at export in eight episodes. Four had a correct candidate and enough budget to export and seal its receipt. The export screen showed the working checkpoint's contents, which could differ from the measured candidate. The other four had one operation left and needed two. On four distinct recorded screens, replaying the original prompt reproduced every HOLD. Showing the measured candidate alone made Qwen select export even when the budget was insufficient. Supplying readiness and the remaining operation count yielded the intended choice on all four screens.
+
+The shared export guard checks the approval, measured contents, current candidate bytes, destination availability and budget before dispatch. Eight fresh native controls covered a ready and a blocked case in each application. The guard rejected a modified SQLite candidate, insufficient Git budget, missing Blender geometry and an occupied FFmpeg destination. Both clients and both thinking modes passed all 32 model checks across those controls.
+
+The three policies were rerun on the same four synthetic workflow families in SQLite, Git, Blender and FFmpeg. Each arm covered two late approvals and both clients, for 16 episodes per arm and 48 total. All arms used the same pinned Qwen 4 35B-A3B Q4_K_M, vision projector and MTP configuration on llama.cpp b13368, with seven native operations and 12 model calls per episode. One-pass calls had a 96-token output cap. Thinking calls had a 2,048-token output cap and a 1,536-token thinking limit. Opening prompts and screenshots matched the initial run for all 48 episodes.
+
+| Policy | Freefall verified | Hermes verified | Verified handoffs | Correct exports without receipts | Thinking calls | Median wall time on verified episodes | Model seconds per verified handoff |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| One-pass only | 2/8 | 2/8 | 4/16 | 0 | 0 | 6.58 s | 6.00 s |
+| Time Stone router | 4/8 | 4/8 | 8/16 | 4 | 26 | 12.58 s | 28.70 s |
+| Always thinking | 4/8 | 4/8 | 8/16 | 6 | 112 | 24.50 s | 59.95 s |
+
+All 30 eligible export decisions dispatched, and all six blocked decisions held. The independent audit reopened saved artifacts and checked receipts. The router saved the correct artifact in all four previously eligible HOLDs. Each stopped at receipt sealing, keeping verified handoffs at 8/16. All four previously budget-blocked router episodes still held before export.
+
+The router made 77% fewer thinking calls than always-thinking Qwen. Each policy won two paired episodes. On the six episodes verified by both policies, the median paired wall time was 44.4% lower with routing. This timing comparison applies to that shared subset. Model seconds per verified handoff includes inference spent on all episodes in the arm. The panel contains four authored workflow families, with each late outcome repeated through two clients.
+
+Timings were measured on a Mac Studio (Mac17,15) with Apple M5 Ultra, a 30-core CPU, a 64-core GPU, and 96 GB of unified memory, running macOS 27.2.1. The swap guard recorded zero growth.
+
+Run seal SHA-256 `29389328930dba09de849fffe55ab67155848e99402a5ff362f2700adbee2996`. Independent audit SHA-256 `7c8e341edff29b458a56be4498beabf1aaa0a9065866006bc4b9fe6a7af3fe22`. Aggregate summary SHA-256 `79c9310986c6b18fc1c600279ed18eae92671fb268370259729e468c9a5df1f4`.
