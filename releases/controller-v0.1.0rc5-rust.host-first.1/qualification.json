@@ -1,0 +1,86 @@
+{
+  "clients": {
+    "freefall": "7b769ce6960dd8dc9fa2b28466ede02251e78d25",
+    "hermes": "323329c3e8756f5d751812bf943f6525f7154c66"
+  },
+  "controller_commit": "380386410f4cee03bdba031da5721495d4f6e2f3",
+  "controller_tree": "0abd638603412576c2a611e43d9b902bb23da674",
+  "dry_run_only": true,
+  "gpu_guard": {
+    "elapsed_s": 621.31,
+    "lease_released": true,
+    "min_free_percent": 60,
+    "swap_growth_mb": 0.0
+  },
+  "host_first_default": "off",
+  "installation": {
+    "claims": 0,
+    "probes_passed": 20,
+    "receipts": 0,
+    "rollback_preserved_revocation": true
+  },
+  "layout": {
+    "conflict_refusals": 8,
+    "linux_offline_x86_64_guest": true,
+    "verified_deliveries": 24,
+    "verified_rollbacks": 16
+  },
+  "native_ci_source_commit": "891f12556752ba2b03631bc08c04e1d9b913f35b",
+  "native_tests_passed": {
+    "linux-x86_64": 55,
+    "macos-arm64": 55
+  },
+  "platforms": {
+    "linux-x86_64": {
+      "archive": "time-stone-rust-host-first-linux-x86_64.tar.gz",
+      "binary_sha256": {
+        "time-stone-document": "7ca38926b81b30a64e624710d63bd613757a81a7d31aa8e02bb57dc8148f876a",
+        "time-stone-enrollment": "ae76076cc9b1550b65d3a4af3533497cfced8234aeb71834122635b86a1c03b0",
+        "time-stone-freefall-inspection": "248bde69f366725e39795d78d1d3aaffbb071f1c7d20d4c35c8683518cfd7b8b",
+        "time-stone-host-router": "cd0024462653e3faf49268ecc2f6a353e8aa0a6058b070731719a5cbb79e9fc9",
+        "time-stone-inspection": "837bdd291208b2fecbe02f313c2df02f5d638f6027939ab28b2bd2f34f1a0d36",
+        "time-stone-preview": "13dd9cdeed33f3fb68fe41ebb09365919b0821aa0754aff5c2dd52d1e2268a7c",
+        "time-stone-remote-inspection": "37678d3a0b8120120606af2b23a5a608ef951bf2fad6c7102157f006dc9640c3",
+        "time-stone-verify-decider": "0a04178c02ee7f5fd83677a13a263b28d2f099ff485a753670133e47c11860e3",
+        "time-stone-verify-mcp": "9f65b146b0057b71f7d882ca310c7ea617a7821f385f3f0f989c5b40e16f0ac5"
+      },
+      "sha256": "be0b33316ee22f319baee19eb4d08a7fda51c0c31a9d9a35bc7ca479db149f8f",
+      "target": "x86_64-unknown-linux-musl"
+    },
+    "macos-arm64": {
+      "archive": "time-stone-rust-host-first-macos-arm64.tar.gz",
+      "binary_sha256": {
+        "time-stone-document": "a1ab47394611a3ff0c558d017054338a820f86592abce79a930a7eb214a1f865",
+        "time-stone-enrollment": "7ac6164f179ee9db8b9f14d2ca7c730045af13f9b2a2f9974bab6ced86c04421",
+        "time-stone-freefall-inspection": "ad78a13ef367e452eac9b27108adb0a0115a63ccd7b9eab162406400138507bb",
+        "time-stone-host-router": "5a974ff4d3e46ce10c8a4d294a7efc411385103d0ff78ba18984e09846dbc86d",
+        "time-stone-inspection": "b22279592ddf53e103a38926463d93f96f8d6361070976e391226420f46c8d14",
+        "time-stone-preview": "3c0e9840a9bfd1747e187a852170cca7d2a75c18ec76ccd98b26ea930c0444de",
+        "time-stone-remote-inspection": "b9e079fb934cb10f270a08ef0aa5d8f35a9eb2bb81cdcf3e3c7482ebbbefa1e4",
+        "time-stone-verify-decider": "de6f979ca6e43d9ddda2673423720d3407cfb428f2e0ea810213d06d639f8566",
+        "time-stone-verify-mcp": "bdec42dd81b6dfcdcd2aac62a05f2c27df5b29a6662d89e3cff5edf4487d3403"
+      },
+      "sha256": "c7d11fc43fc4e53c25e4986d846d35bd53d5bfe4c319fe9fa7395637bea668c0",
+      "target": "aarch64-apple-darwin"
+    }
+  },
+  "serving": {
+    "clef_default": "off",
+    "model_revision": "93fefae4e57761f7e94aba4ad495b13886a3b794",
+    "one_resident_base": true,
+    "runtime_sha256": {
+      "clef-small.safetensors": "6ceaaebdfce6aac9690ab6a9a3b6d4a26d21e718f4775fac0e53d5119efa3fb9",
+      "joint_head.safetensors": "c84e7552d1946746ccaa8ecffcaf481225f2708618fc4412b521d13319059b55",
+      "joint_head_config.json": "3502f367ebca9a2d1f670d9bae1fea20e9bfd3b699107ad0906b0324de2c0e1a",
+      "joint_schema_model.py": "3f701277df6448ab0dcbd927488e1b87edaf3275ca2353d2a5938a8b9540145e",
+      "lm_head-6bit.safetensors": "b1505dabdeffabb6d4148f50c50a800ffe1198e526deb3d746e63771a89dca06",
+      "sidecar.py": "6ca93b3ae47dd7cca6ae588158c2cc66c35d52dd8c7f7e979a05c7be60a3adc3",
+      "sushi.metallib": "bb294b42476fa74e779a27fb0dee4ec69cec52393f73846876e71be60ea2600a"
+    },
+    "stock_mtp_depth": 2,
+    "sushi_binary_sha256": "0cd8e3291c223a623cf7381ae9d96f4077924464e22c99ecce5b588c9ea1fa09",
+    "switching_controls_passed": true
+  },
+  "source_archive_sha256": "f8ae584a7a03937a1caf05f2f380b4a3b86f297b09a725a968ca10228f0bbc5a",
+  "tag": "controller-v0.1.0rc5-rust.host-first.1"
+}
