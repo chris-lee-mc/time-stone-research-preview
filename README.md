@@ -21,6 +21,20 @@ The full test suite also exercises optional media verification when trusted FFmp
 
 From the repository root, `python3 replay.py` recalculates the previously published P28 aggregate scores and checks a fictional desk-task fixture. `shasum -a 256 -c SHA256SUMS` checks the listed replay files and this README.
 
+## Rust host-first prerelease and LibreOffice Calc
+
+The [Rust host-first prerelease](https://github.com/chris-lee-mc/time-stone-research-preview/releases/tag/controller-v0.1.0rc5-rust.host-first.1) includes native macOS arm64 and Linux x86-64 packages. The Rust router and warm Clef 2 connector are opt-in for dry-run workflows. Use the [install and rollback guide](https://github.com/chris-lee-mc/time-stone-research-preview/releases/download/controller-v0.1.0rc5-rust.host-first.1/INSTALL.md) to try the preview.
+
+The exact published binaries passed a matched LibreOffice Calc workflow through Freefall and Hermes. The test used Calc 26.8.4.1 on Apple silicon macOS and native Calc with X11 in an offline x86-64 Linux guest. The Linux clients used the Mac inference server through a private bridge. Each model ran three cases for each client and platform.
+
+| Calc dry-run outcome | Stock Qwen | Warm Clef 2 |
+| --- | ---: | ---: |
+| Verified deliveries | 12/12 | 12/12 |
+| Verified rollbacks on unchanged workbooks | 8/8 | 8/8 |
+| Rollback refusals that preserved an intervening edit | 4/4 | 4/4 |
+
+Calc saved the approved quantity, recalculated the linked total, and reopened the saved workbook before Time Stone marked delivery verified. An independent audit reopened 72 ODS snapshots. Both providers used the same warm Qwen base on Sushi `0cd8e329`, and the Rust host kept authority over delivery and rollback. The result covers disposable workbooks and fixed Calc operations. [Calc qualification](https://github.com/chris-lee-mc/time-stone-research-preview/releases/download/controller-v0.1.0rc5-rust.host-first.1/CALC-QUALIFICATION.md)
+
 ## Depth-based look-ahead
 
 In the research planner, each level of depth is one modeled subgoal, such as preparing a migration, running a compatibility check, or exporting a scene. A depth of six lets the planner forecast up to six subgoals ahead from the current state. When the host can reliably model alternative outcomes, the planner can compare the routes those outcomes leave open, including whether there is enough budget to finish and verify the result. At each decision in the live experiments, the planner selects one next action from a bounded menu. The host checks and runs that action, reads back the actual result, and supplies the new state for replanning.
