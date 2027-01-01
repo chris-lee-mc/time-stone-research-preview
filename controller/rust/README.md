@@ -101,6 +101,8 @@ Build the `time-stone-host-router` binary for the private disposable study profi
 
 An early approval read uses the same slot as the later approval read already included in the checkpoint cost. The router offers that read only if at least one possible approval still has an offered checkpoint within budget. A late approval read requires at least five steps for the read, build, measurement, export, and receipt. Checkpoint costs must be positive when supplied, and restore action IDs must be unique.
 
+The published and revised routers were compared on 32 matched disposable workflow pairs through Freefall and Hermes on macOS and Linux. [Delivery-budget qualification](../../evidence/rust-router-budget/README.md)
+
 The evaluator takes no paths or credentials and performs no application mutations. The host obtains the application evidence and owns the locked check and dispatch, action budget, independent artifact verification, and durable receipt. The disposable harness feeds selected model IDs through the pinned Freefall and Hermes client transports. Keep the evaluator private to the host. Do not expose it to a model as a general-purpose tool.
 
 The disposable Calc approval profile uses the opt-in `resolve_calc_approval` request. The trusted host supplies the scope enrolled for the read, the scope observed at the read, and up to eight rows from the fixed `Approvals` range. The scope binds the receiver, workbook, saved revision, order and line. Exactly one active row for that order and line resolves the approved literal quantity. The profile maps 12 and 18 to its two existing checkpoint IDs. A missing, duplicate, unsupported or stale approval holds.

@@ -1,0 +1,64 @@
+{
+  "candidate_commit": "664a15c4e29623c0915adce5d5fb5225cc024c87",
+  "baseline": "controller-v0.1.0rc5-rust.host-first.1",
+  "router_sha256": {
+    "macos-arm64": {
+      "published": "5a974ff4d3e46ce10c8a4d294a7efc411385103d0ff78ba18984e09846dbc86d",
+      "candidate": "4751002805e8513b8b38510f7bdeb0e408cf0779a38983828c0753468ea42165"
+    },
+    "linux-x86_64": {
+      "published": "cd0024462653e3faf49268ecc2f6a353e8aa0a6058b070731719a5cbb79e9fc9",
+      "candidate": "4c718a5bbdd9b372559c2b941e8a47b28e3e14d4a7df8a9577085409bfbbd259"
+    }
+  },
+  "client_pins": {
+    "freefall": "7b769ce6960dd8dc9fa2b28466ede02251e78d25",
+    "hermes": "323329c3e8756f5d751812bf943f6525f7154c66"
+  },
+  "published_archive_sha256": {
+    "macos-arm64": "c7d11fc43fc4e53c25e4986d846d35bd53d5bfe4c319fe9fa7395637bea668c0",
+    "linux-x86_64": "be0b33316ee22f319baee19eb4d08a7fda51c0c31a9d9a35bc7ca479db149f8f"
+  },
+  "harness_sha256": "d445519cf107ab45e8b9fc902fd3f3f4e7b54944f154b75808bd5c84d03ea834",
+  "linux_guest_image_sha256": "6e99115dad9cd4582299ff85ed169e1beb1de554a81eff689902e1eaec72abdf",
+  "dry_run": true,
+  "model_calls": 0,
+  "macos": {
+    "arch": "arm64",
+    "counts": {
+      "freefall": {
+        "pairs": 8,
+        "published_deliveries": 4,
+        "published_unnecessary_reads": 4,
+        "candidate_deliveries": 4,
+        "candidate_unnecessary_reads": 0
+      },
+      "hermes": {
+        "pairs": 8,
+        "published_deliveries": 4,
+        "published_unnecessary_reads": 4,
+        "candidate_deliveries": 4,
+        "candidate_unnecessary_reads": 0
+      }
+    }
+  },
+  "linux": {
+    "arch": "x86_64",
+    "counts": {
+      "freefall": {
+        "pairs": 8,
+        "published_deliveries": 4,
+        "published_unnecessary_reads": 4,
+        "candidate_deliveries": 4,
+        "candidate_unnecessary_reads": 0
+      },
+      "hermes": {
+        "pairs": 8,
+        "published_deliveries": 4,
+        "published_unnecessary_reads": 4,
+        "candidate_deliveries": 4,
+        "candidate_unnecessary_reads": 0
+      }
+    }
+  }
+}
