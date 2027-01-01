@@ -208,15 +208,17 @@ impl Observation {
                 .iter()
                 .chain(&self.missing_restores)
                 .any(|s| !valid_action(s))
-            || self
-                .offered
-                .iter()
-                .enumerate()
-                .any(|(i, a)| self.offered[..i].contains(a))
+            || has_duplicates(&self.offered)
+            || has_duplicates(&self.missing_restores)
             || (self.phase == Phase::Opening
                 && (self.checkpoints.len() != 2
                     || self.checkpoints[0].action != "option0"
-                    || self.checkpoints[1].action != "option1"))
+                    || self.checkpoints[1].action != "option1"
+                    || self
+                        .checkpoints
+                        .iter()
+                        .flat_map(|checkpoint| checkpoint.costs)
+                        .any(|cost| cost == Some(0))))
             || (self.phase != Phase::Opening && !self.checkpoints.is_empty())
         {
             return Err(Error("invalid host observation"));
@@ -283,7 +285,12 @@ impl Observation {
         match universal.len() {
             1 => self.choose(universal, Mode::Host, "universal_checkpoint"),
             2 => self.choose(universal, Mode::Fast, "competing_safe_checkpoints"),
-            _ if self.read_available && self.offers("peek") => {
+            // Peek replaces the later approval read already included in the
+            // checkpoint costs. At least one outcome must still be reachable.
+            _ if self.read_available
+                && self.offers("peek")
+                && offered().any(|checkpoint| checkpoint.costs.into_iter().any(fits)) =>
+            {
                 self.single("peek", true, "bounded_early_read")
             }
             _ => self.choose(
@@ -296,6 +303,13 @@ impl Observation {
             ),
         }
     }
+}
+
+fn has_duplicates(actions: &[String]) -> bool {
+    actions
+        .iter()
+        .enumerate()
+        .any(|(index, action)| actions[..index].contains(action))
 }
 
 fn valid_action(value: &str) -> bool {
@@ -333,6 +347,8 @@ pub fn route(observed: &Observation) -> Result<Route> {
     }
     Ok(match observed.phase {
         Phase::Opening => observed.opening(),
+        // Approval read, build, measure, export, and the delivery receipt.
+        Phase::Read if observed.remaining < 5 => stop("delivery_unreachable"),
         Phase::Read => observed.single("read", observed.read_available, "ready_approval_read"),
         Phase::Restore => {
             let actions = &observed.missing_restores;
